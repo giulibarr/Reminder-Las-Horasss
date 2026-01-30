@@ -28,7 +28,10 @@ def send_slack_message(webhook_url: str, message: str) -> bool:
     """
     Envía un mensaje a Slack via webhook.
     """
-    payload = {"text": message}
+    payload = {
+        "text": message,
+        "link_names": 1  # Esto activa las menciones @channel, @here, @usuario
+    }
 
     try:
         response = requests.post(webhook_url, json=payload)
@@ -54,7 +57,7 @@ def main():
     print(f"📅 Último día hábil del mes: {last_business_day}")
 
     if today == last_business_day:
-        message = ":lashorassss: Hoy es el último día hábil del mes. Recordá cargar y revisar tus horas y time off del mes."
+        message = "<!channel> :lashorassss: Hoy es el último día hábil del mes. Recordá cargar y revisar tus horas y time off del mes."
         print(f"🔔 Es el último día hábil. Enviando reminder...")
         send_slack_message(webhook_url, message)
     else:
